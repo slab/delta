@@ -75,6 +75,17 @@ describe('helpers', () => {
       expect(spy.calls.argsFor(3)).toEqual([new Delta().insert('!'), {}, 3]);
     });
 
+    it('consumes the entire CRLF separator', () => {
+      const spy = jasmine.createSpy();
+      const delta = new Delta().insert('A\r\n\r\nB\r\n');
+      delta.eachLine(spy, '\r\n');
+      expect(spy.calls.allArgs()).toEqual([
+        [new Delta().insert('A'), {}, 0],
+        [new Delta(), {}, 1],
+        [new Delta().insert('B'), {}, 2],
+      ]);
+    });
+
     it('trailing newline', () => {
       const spy = jasmine.createSpy();
       const delta = new Delta().insert('Hello\nWorld!\n');
