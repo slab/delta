@@ -419,7 +419,8 @@ class Delta {
       } else if (index > 0) {
         line.push(iter.next(index));
       } else {
-        if (predicate(line, iter.next(1).attributes || {}, i) === false) {
+        const attributes = iter.next(newline.length || 1).attributes || {};
+        if (predicate(line, attributes, i) === false) {
           return;
         }
         i += 1;
